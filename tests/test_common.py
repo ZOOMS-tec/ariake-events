@@ -129,11 +129,13 @@ def test_real_scrapers_fail_safely_on_network_error(tmp_path):
     assert p.read_text(encoding="utf-8") == before
 
 
-def test_ensure_facilities_keeps_existing_and_adds_missing():
-    cur = [{"id": "ariake_arena", "name": "有明アリーナ", "color": "#000000"}]
+def test_ensure_facilities_keeps_adjustments_adds_missing_and_drops_unknown():
+    cur = [{"id": "ariake_arena", "name": "有明アリーナ", "color": "#000000"},
+           {"id": "ariake_usp", "name": "取り下げた施設", "color": "#c2185b"}]
     out = c.ensure_facilities(cur)
-    assert [f["id"] for f in out][0] == "ariake_arena" and out[0]["color"] == "#000000"  # 手動調整を保持
-    assert {f["id"] for f in out} == set(c.FACILITY_IDS) and "ariake_usp" in c.FACILITY_IDS
+    assert out[0]["id"] == "ariake_arena" and out[0]["color"] == "#000000"  # 手動調整を保持
+    assert {f["id"] for f in out} == set(c.FACILITY_IDS)  # 不足分を追加
+    assert "ariake_usp" not in {f["id"] for f in out}  # 対象外の施設は除く
 
 
 def test_current_events_json_is_valid():

@@ -24,7 +24,6 @@ FACILITIES = [
     {"id": "tokyo_garden_theater", "name": "東京ガーデンシアター", "color": "#8e44ad", "source_url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/"},
     {"id": "ariake_arena", "name": "有明アリーナ", "color": "#cf4a1f", "source_url": "https://ariake-arena.tokyo/event/"},
     {"id": "ariake_garden", "name": "有明ガーデン", "color": "#0f8a5f", "source_url": "https://ariake.shopping-sumitomo-rd.com/event/"},
-    {"id": "ariake_usp", "name": "有明アーバンスポーツパーク", "color": "#c2185b", "source_url": "https://ariake-usp.com/event"},
 ]
 FACILITY_IDS = tuple(f["id"] for f in FACILITIES)
 EVENT_KEYS = ("id", "facility_id", "title", "start_date", "end_date", "start_time", "end_time",
@@ -233,8 +232,8 @@ def build_document(old: dict, events: list[dict]) -> dict:
 
 
 def ensure_facilities(current) -> list[dict]:
-    """既存の施設情報（色などの手動調整）は保持し、足りない施設だけを追加する。"""
-    out = [dict(f) for f in (current or []) if isinstance(f, dict) and f.get("id")]
+    """既存の施設情報（色などの手動調整）は保持し、足りない施設を追加し、対象外になった施設は取り除く。"""
+    out = [dict(f) for f in (current or []) if isinstance(f, dict) and f.get("id") in FACILITY_IDS]
     have = {f["id"] for f in out}
     out += [dict(f) for f in FACILITIES if f["id"] not in have]
     return out

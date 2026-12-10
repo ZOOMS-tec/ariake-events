@@ -10,11 +10,10 @@ import logging
 import sys
 
 from scripts import common as c
-from scripts.scrapers import ariake_arena, ariake_garden, ariake_usp, bigsight, garden_theater
+from scripts.scrapers import ariake_arena, ariake_garden, bigsight, garden_theater
 
 SCRAPERS = [("東京ビッグサイト", bigsight), ("東京ガーデンシアター", garden_theater),
-            ("有明アリーナ", ariake_arena), ("有明ガーデン", ariake_garden),
-            ("有明アーバンスポーツパーク", ariake_usp)]
+            ("有明アリーナ", ariake_arena), ("有明ガーデン", ariake_garden)]
 log = logging.getLogger("ariake")
 DROP_WARN_RATIO = 0.5  # 前回の半分以下になったら警告（失敗とは判断しない）
 
