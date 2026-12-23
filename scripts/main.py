@@ -51,7 +51,7 @@ def run(path: str = "events.json", dry_run: bool = False, scrapers=None) -> int:
             rows.append((name, True, len(normed), res.pages, ""))
         except Exception as ex:  # 1施設でも失敗したら更新しない
             failed = True
-            log.error("[%s] 失敗: %s", name, ex)
+            log.exception("[%s] 失敗: %s", name, ex)
             rows.append((name, False, 0, 0, str(ex)))
 
     print("\n========== イベント情報取得結果 ==========\n")
